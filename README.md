@@ -20,10 +20,20 @@ Karena _publisher_ dan _subscriber_ menggunakan broker yang sama, maka event yan
 
 ## Sending and Processing Event
 
-Setelah subscriber dijalankan menggunakan cargo run, subscriber akan terus menunggu event dari RabbitMQ. Ketika publisher dijalankan, publisher mengirimkan 5 event ke message broker melalui queue user_created.
-
-Event tersebut kemudian diterima oleh subscriber dan diproses satu per satu. Pada console subscriber terlihat bahwa setiap message berhasil diterima dan ditampilkan sesuai data yang dikirim oleh publisher.
-
-Hal ini menunjukkan konsep event-driven architecture, di mana publisher hanya bertugas mengirim event, sedangkan subscriber bertugas menerima dan memproses event tersebut melalui perantara RabbitMQ sebagai message broker.
-
 ![alt text](assets/Screenshot_Publisher_Subscriber_terminal.png)
+
+Setelah _subscriber_ dijalankan menggunakan ```cargo run```, _subscriber_ akan terus menunggu event dari RabbitMQ. Ketika _publisher_ dijalankan, _publisher_ mengirimkan 5 event ke _message broker_ melalui queue ```user_created```.
+
+Event tersebut kemudian diterima oleh _subscriber_ dan diproses satu per satu. Pada console _subscriber_ terlihat bahwa setiap _message_ berhasil diterima dan ditampilkan sesuai data yang dikirim oleh _publisher_.
+
+Hal ini menunjukkan konsep _event-driven architecture_, di mana _publisher_ hanya bertugas mengirim event, sedangkan _subscriber_ bertugas menerima dan memproses event tersebut melalui perantara RabbitMQ sebagai _message broker_.
+
+## Monitoring Chart Based on Publisher
+
+![RabbitMQ chart with second spike](assets/Screenshot_rabbitMQ_chart.png)
+
+Ketika _publisher_ dijalankan kembali beberapa kali, terlihat adanya _spike_ pada _chart monitoring_ RabbitMQ di _dashboard management_. _Spike_ tersebut muncul karena RabbitMQ menerima lonjakan aktivitas _message_ saat _publisher_ mengirim event ke queue.
+
+Semakin sering _publisher_ dijalankan, semakin tinggi aktivitas pengiriman dan konsumsi _message_ yang tercatat pada _chart_ RabbitMQ. Grafik tersebut menunjukkan bahwa RabbitMQ secara _real-time_ memproses event yang dikirim oleh _publisher_ dan diterima oleh _subscriber_.
+
+Dengan _monitoring chart_ ini, kita dapat melihat bagaimana _traffic message_ meningkat sesuai aktivitas _publisher_ dalam sistem _event-driven_.
