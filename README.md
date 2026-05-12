@@ -13,3 +13,17 @@ URL tersebut menunjukkan bahwa _publisher_ dan _subscriber_ terhubung ke _messag
 Bagian ```amqp://``` menunjukkan protokol komunikasi yang digunakan, yaitu AMQP. ```guest:guest``` merupakan _username_ dan _password default_ RabbitMQ, sedangkan ```localhost:5672``` berarti RabbitMQ berjalan di komputer lokal dengan port default AMQP yaitu ```5672```.
 
 Karena _publisher_ dan _subscriber_ menggunakan broker yang sama, maka event yang dikirim _publisher_ dapat diproses oleh _subscriber_ dalam arsitektur _event-driven_ ini.
+
+## Running RabbitMQ
+
+![alt text](assets/Screenshot_rabbitMQ.png)
+
+## Sending and Processing Event
+
+Setelah subscriber dijalankan menggunakan cargo run, subscriber akan terus menunggu event dari RabbitMQ. Ketika publisher dijalankan, publisher mengirimkan 5 event ke message broker melalui queue user_created.
+
+Event tersebut kemudian diterima oleh subscriber dan diproses satu per satu. Pada console subscriber terlihat bahwa setiap message berhasil diterima dan ditampilkan sesuai data yang dikirim oleh publisher.
+
+Hal ini menunjukkan konsep event-driven architecture, di mana publisher hanya bertugas mengirim event, sedangkan subscriber bertugas menerima dan memproses event tersebut melalui perantara RabbitMQ sebagai message broker.
+
+![alt text](assets/Screenshot_Publisher_Subscriber_terminal.png)
